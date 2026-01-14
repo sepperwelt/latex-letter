@@ -1,0 +1,40 @@
+%\ProvidesFile{brief-absender.lco}[letter-class-option file]
+
+\KOMAoptions{
+foldmarks=true,
+foldmarks=true,
+fromurl=false,
+fromemail=false,
+fromphone=false,
+%fromfax=true,
+fromalign=left,
+fromrule=off,
+footsepline=off,
+pagenumber=footright,
+firstfoot=true
+}
+
+\setkomavar{fromname}{Max Mustermann}
+\setkomafont{fromname}{\small}
+\setkomafont{fromrule}{}
+\setkomafont{addressee}{\small}
+\setkomavar{fromemail}[]{test@email.de}
+\setkomavar{fromphone}[]{+49 800 3212140}
+
+% Das kann hier alles angepasst werden, z. B. Mit oder ohne Profession:
+\setkomavar{fromaddress}{Auf dem Versandweg 1 \\ 46589 Briefkastenhausen}
+
+\setkomafont{fromaddress}{\small\mdseries}
+\setkomavar{backaddress}{Max Mustermann \textbullet \space Auf dem Versandweg 1 \space \textbullet 46589 Briefkastenhausen}
+
+\setkomavar{signature}{
+    \includegraphics[width=3cm]{unterschrift.png}\\
+    Max Mustermann}
+
+% Signature: same indention level as rest
+\renewcommand*{\raggedsignature}{\raggedright}
+
+% space for signature
+\@setplength{sigbeforevskip}{0cm}
+
+\endinput

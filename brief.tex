@@ -1,0 +1,54 @@
+% !TEX program = xelatex
+
+\documentclass[paper=a4,fontsize=12pt]{scrartcl}    
+\usepackage[ngerman]{babel}
+\usepackage[babel,german=quotes]{csquotes}
+\usepackage{lmodern}
+\usepackage{scrletter}
+\usepackage{scrlayer-scrpage}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\usepackage{blindtext}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+
+\setlength{\parindent}{0pt}
+\KOMAoptions{parskip=half}  
+
+%\setkomafont{pagenumber}{\color{gray}}
+
+\renewcommand*\pagemark{\usekomafont{pagenumber}{\footnotesize Seite \thepage\ von \letterlastpage}}
+\let\letterpagemark\pagemark
+\AddToHook{cmd/opening/after}{\thispagestyle{plain}}
+
+
+\setkomavar{place}{Coswig}
+\setkomavar{date}{\today}
+\setkomavar{subject}{Ein wichtiger Betreff}
+
+\LoadLetterOption{brief-absender}
+
+\begin{document}
+\begin{letter}{
+Empfänger GmbH\\
+Auf dem Postweg 25\\
+18035 Briefkastenhausen\\
+Harald Töpfer\\
+Ahmed\\
+Isegrimm
+}
+
+\opening{Sehr geehrte Damen und Herren,}
+
+\blindtext
+\setlength{\parindent}{20pt}
+\Blindtext\footnote{kjshfksjdfh}
+\Blindtext
+
+\closing{Mit freundlichen Grüßen}
+
+\end{letter}
+
+\end{document}
